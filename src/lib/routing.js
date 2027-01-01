@@ -80,11 +80,9 @@ let setup = (expressWare, roots, paths, localProxyConfig, serverProxyConfig, pro
             let directory = path.resolve(mockFilesDirAbs, methodName.toUpperCase());
             let filePath = mock.file ? getFilePath(directory, mock.file) : '';
             let mockFunc = getMockingFunction(mock, filePath);
-            if (mock.path.indexOf('/') === 0) {
-                throw `${mock.path} should not start with a slash. The mocked service will not work!`;
-            }
             if (mockFunc) {
-                expressWare[methodName.toLowerCase()](roots.RESTRoot + '/' + mock.path, mockFunc);
+                let servicePath = mock.path.replace(/^\/+/, '');
+                expressWare[methodName.toLowerCase()](roots.RESTRoot + '/' + servicePath, mockFunc);
             }
         };
 
